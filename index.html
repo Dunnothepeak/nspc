@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NSPC Sim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/writing.css">
+<link rel="stylesheet" href="css/awards.css">
+</head>
+<body>
+
+<div class="transition-overlay" id="transition-overlay">
+  <div class="transition-inner">
+    <div class="transition-rule"></div>
+    <div class="transition-text" id="transition-text">—</div>
+    <div class="transition-rule"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="skill-notif" id="skill-notif"></div>
+
+<!-- ── TITLE ── -->
+<div class="screen active" id="screen-title">
+  <div class="title-bg-lines"></div>
+  <div class="title-content">
+    <div class="title-paper-strip">
+      <div class="title-rule thick"></div>
+      <div class="title-rule thin"></div>
+      <div class="title-eyebrow">National Schools Press Conference</div>
+      <div class="title-logo">NSPC<span>SIM</span></div>
+      <div class="title-tagline">A journalist is born in the press room.</div>
+      <div class="title-rule thin"></div>
+      <div class="title-rule thick"></div>
+    </div>
+    <div class="title-actions">
+      <button class="btn-press" onclick="G.startNewGame()">BEGIN COVERAGE</button>
+      <button class="btn-ghost" onclick="G.continueGame()" id="btn-continue" style="display:none">CONTINUE</button>
+    </div>
+    <div class="title-stages" id="title-stages"></div>
+  </div>
+</div>
+
+<!-- ── APPLICATION ── -->
+<div class="screen" id="screen-application">
+  <div class="topbar">
+    <div class="tb-left"><span class="badge gold">STAGE 1</span><span class="tb-title">Application</span></div>
+  </div>
+  <div class="center-wrap">
+    <div class="card-form">
+      <div class="form-masthead">
+        <div class="form-rule thick"></div>
+        <div class="form-headline">Application for Delegation</div>
+        <div class="form-sub">News Writing Category · Talisay, Batangas</div>
+        <div class="form-rule thin"></div>
+      </div>
+      <div class="field-group">
+        <label>Pen Name / Byline</label>
+        <input type="text" id="app-name" placeholder="Juan dela Cruz" maxlength="32" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label>School Publication</label>
+        <input type="text" id="app-school" placeholder="The Talisay Courier" maxlength="40" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label>Category</label>
+        <input type="text" value="News Writing" readonly style="opacity:.5;cursor:default">
+      </div>
+      <button class="btn-press full" onclick="G.submitApplication()">SUBMIT APPLICATION →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TRAINING ── -->
+<div class="screen" id="screen-training">
+  <div class="topbar">
+    <div class="tb-left"><span class="badge" id="train-badge">SPC</span><span class="tb-title" id="train-title">Training</span></div>
+    <div class="tb-right"><div class="angle-display" id="train-angle">ANGLE: —</div><div class="pips" id="train-pips"></div></div>
+  </div>
+  <div class="stats-bar" id="stats-bar"></div>
+  <div class="training-layout">
+    <!-- LEFT: adviser + hint -->
+    <div class="training-left">
+      <div class="adviser-box">
+        <div class="adviser-avatar" id="adviser-avatar">Å</div>
+        <div class="adviser-speech">
+          <div class="adviser-name">ADVISER</div>
+          <div class="adviser-text" id="adviser-text">Arrange the article correctly. I will give feedback after.</div>
+        </div>
+      </div>
+      <div class="hint-section" id="hint-section" style="display:none">
+        <div class="hint-label">What is the adviser saying?</div>
+        <div class="hint-choices" id="hint-choices"></div>
+        <div class="training-result" id="training-result" style="display:none">
+          <div class="tr-title" id="tr-title"></div>
+          <div class="tr-text" id="tr-text"></div>
+          <div class="tr-reward" id="tr-reward" style="display:none"></div>
+        </div>
+        <button class="btn-press full" id="btn-proceed-training" onclick="G.proceedAfterTraining()" style="display:none">CONTINUE TO COMPETITION →</button>
+      </div>
+    </div>
+    <!-- RIGHT: writing phase -->
+    <div class="training-right" id="training-writing-area"></div>
+  </div>
+</div>
+
+<!-- ── PRESS CONFERENCE ── -->
+<div class="screen" id="screen-presscon">
+  <div class="topbar">
+    <div class="tb-left"><span class="badge" id="pc-badge">SPC</span><span class="tb-title" id="pc-title">Press Conference</span></div>
+    <div class="tb-right"><span class="note-tally" id="pc-note-tally">0 / 10 notes</span></div>
+  </div>
+  <div class="presscon-layout">
+    <div class="vn-stage" id="vn-stage">
+      <div class="vn-bg" id="vn-bg"></div>
+      <div class="vn-speakers" id="vn-speakers"></div>
+      <div class="vn-podium-bar"></div>
+    </div>
+    <div class="vn-panel">
+      <div class="vn-dialogue">
+        <div class="vn-speaker-name" id="vn-speaker-name">—</div>
+        <div class="vn-text" id="vn-text"><span id="vn-content"></span><span class="cursor" id="vn-cursor" style="display:none">▋</span></div>
+      </div>
+      <div class="vn-controls">
+        <button class="btn-note" id="btn-note" onclick="G.noteCurrentLine()">✎ NOTE THIS</button>
+        <span class="note-tally-sm" id="note-pool-tally">0/10</span>
+        <button class="btn-advance" id="btn-advance" onclick="G.advanceDialogue()">▶ NEXT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Q&A ── -->
+<div class="screen" id="screen-qa">
+  <div class="topbar">
+    <div class="tb-left"><span class="badge" id="qa-badge">SPC</span><span class="tb-title">Q &amp; A Phase</span></div>
+    <div class="tb-right"><span class="note-tally" id="qa-note-tally">0 / 10 notes</span></div>
+  </div>
+  <div class="qa-layout">
+    <div class="qa-left">
+      <div class="qa-instruction">Choose <strong>one</strong> question to ask the panel. Your Observation skill determines how many choices you see.</div>
+      <div class="qa-questions" id="qa-questions"></div>
+    </div>
+    <div class="qa-right">
+      <div class="qa-answer-panel" id="qa-answer-panel" style="display:none">
+        <div class="qa-answer-label">ANSWER</div>
+        <div class="qa-answer-text" id="qa-answer-text"></div>
+        <div class="qa-answer-actions">
+          <button class="btn-note" id="btn-qa-note" onclick="G.noteQAAnswer()">✎ NOTE THIS</button>
+          <button class="btn-ghost sm" onclick="G.skipQANote()">SKIP</button>
+        </div>
+      </div>
+      <div class="qa-placeholder" id="qa-placeholder">
+        <div class="qa-placeholder-text">← Select a question</div>
+      </div>
+      <button class="btn-press full" id="btn-qa-proceed" onclick="G.proceedToWriting()" style="display:none;margin-top:auto">PROCEED TO WRITING →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── WRITING PHASE ── -->
+<div class="screen" id="screen-writing">
+  <div class="topbar">
+    <div class="tb-left"><span class="badge" id="wr-badge">SPC</span><span class="tb-title">Writing Phase</span></div>
+    <div class="tb-right"><div class="angle-display active" id="wr-angle">ANGLE: —</div><div class="pips" id="wr-pips"></div></div>
+  </div>
+  <div class="writing-layout">
+    <!-- NOTE POOL -->
+    <div class="pool-panel">
+      <div class="pool-header">NOTES <span id="pool-count"></span></div>
+      <div class="pool-scroll"><div class="pool-inner" id="note-pool"></div></div>
+      <div class="skills-panel" id="skills-panel"></div>
+    </div>
+    <!-- ARTICLE -->
+    <div class="article-panel">
+      <div class="newspaper-masthead">
+        <div class="nm-thick"></div>
+        <div class="nm-gap"></div>
+        <div class="nm-thin"></div>
+        <div class="nm-name" id="nm-name">THE SCHOOL PRESS</div>
+        <div class="nm-dateline" id="nm-dateline"></div>
+        <div class="nm-thin"></div>
+      </div>
+      <div class="article-blocks" id="article-blocks">
+        <div class="article-block lb" id="block-headline" data-block="headline">
+          <div class="block-hdr"><span class="bname">HEADLINE</span><span class="breq">Who · What</span></div>
+          <div class="block-drop" id="drop-headline" data-block="headline"><span class="drop-hint">— drop a note here —</span></div>
+        </div>
+        <div class="article-block lb" id="block-lead" data-block="lead">
+          <div class="block-hdr"><span class="bname">LEAD</span><span class="breq">Who · What · When · Where</span></div>
+          <div class="block-drop" id="drop-lead" data-block="lead"><span class="drop-hint">— drop a note here —</span></div>
+        </div>
+        <div class="article-block" id="block-supporting_lead" data-block="supporting_lead">
+          <div class="block-hdr"><span class="bname">SUPPORTING LEAD</span><span class="breq"></span></div>
+          <div class="block-drop" id="drop-supporting_lead" data-block="supporting_lead"><span class="drop-hint">— drop a note here —</span></div>
+        </div>
+        <div class="article-block" id="block-body" data-block="body">
+          <div class="block-hdr"><span class="bname">BODY</span><span class="breq"></span></div>
+          <div class="block-drop" id="drop-body" data-block="body"><span class="drop-hint">— drop a note here —</span></div>
+        </div>
+        <div class="article-block" id="block-additional_info" data-block="additional_info">
+          <div class="block-hdr"><span class="bname">ADDITIONAL INFO</span><span class="breq"></span></div>
+          <div class="block-drop" id="drop-additional_info" data-block="additional_info"><span class="drop-hint">— drop a note here —</span></div>
+        </div>
+      </div>
+      <div class="submit-row">
+        <span class="live-score" id="live-score">— / 160</span>
+        <button class="btn-press" onclick="G.submitArticle()">SUBMIT ARTICLE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RESULTS ── -->
+<div class="screen" id="screen-results">
+  <div class="topbar">
+    <div class="tb-left"><span class="badge gold" id="res-badge">RESULTS</span><span class="tb-title" id="res-stage-title">Sub-Office SPC</span></div>
+  </div>
+  <div class="results-layout">
+    <div class="results-left">
+      <div class="results-score-card">
+        <div class="rsc-title">YOUR SCORE</div>
+        <div class="rsc-total" id="rsc-total">0</div>
+        <div class="rsc-max">/ 160</div>
+        <div class="rsc-angle" id="rsc-angle">Angle: —</div>
+      </div>
+      <div class="score-bars">
+        <div class="sbar-row">
+          <span class="sbar-label">Order</span>
+          <div class="sbar-track"><div class="sbar-fill gold" id="bar-order" style="width:0%"></div></div>
+          <span class="sbar-val" id="val-order">0/100</span>
+        </div>
+        <div class="sbar-row">
+          <span class="sbar-label">Angle</span>
+          <div class="sbar-track"><div class="sbar-fill red" id="bar-angle" style="width:0%"></div></div>
+          <span class="sbar-val" id="val-angle">0/40</span>
+        </div>
+        <div class="sbar-row">
+          <span class="sbar-label">Coverage</span>
+          <div class="sbar-track"><div class="sbar-fill green" id="bar-coverage" style="width:0%"></div></div>
+          <span class="sbar-val" id="val-coverage">0/20</span>
+        </div>
+        <div class="sbar-row" id="sbar-bonus-row" style="display:none">
+          <span class="sbar-label">Skills</span>
+          <div class="sbar-track"><div class="sbar-fill paper" id="bar-bonus" style="width:0%"></div></div>
+          <span class="sbar-val" id="val-bonus">+0</span>
+        </div>
+      </div>
+      <div class="results-feedback" id="results-feedback"></div>
+    </div>
+    <div class="results-right">
+      <div class="leaderboard" id="leaderboard"></div>
+      <div class="results-actions" id="results-actions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── AWARDS CEREMONY ── -->
+<div class="screen" id="screen-awards">
+  <div class="awards-stage" id="awards-stage">
+    <div class="awards-curtain left" id="curtain-left"></div>
+    <div class="awards-curtain right" id="curtain-right"></div>
+    <div class="awards-content" id="awards-content" style="display:none">
+      <div class="awards-header">
+        <div class="awards-rule thick"></div>
+        <div class="awards-eyebrow" id="awards-eyebrow">AWARDING CEREMONY</div>
+        <div class="awards-title" id="awards-title">Sub-Office SPC</div>
+        <div class="awards-rule thin"></div>
+      </div>
+      <div class="podium-area" id="podium-area"></div>
+      <div class="awards-banner" id="awards-banner"></div>
+      <div class="confetti-layer" id="confetti-layer"></div>
+      <div class="awards-actions" id="awards-actions"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/presscon.js"></script>
+<script src="js/writing.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/competitors.js"></script>
+<script src="js/awards.js"></script>
+<script src="js/training.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
