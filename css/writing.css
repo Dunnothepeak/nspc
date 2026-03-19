@@ -1,0 +1,130 @@
+/* ══════════════════════════════
+   WRITING PHASE
+══════════════════════════════ */
+#screen-writing { background:var(--ink); }
+.writing-layout { flex:1; display:flex; overflow:hidden; }
+
+/* POOL PANEL */
+.pool-panel {
+  width:196px; flex-shrink:0;
+  background:var(--ink2); border-right:1px solid var(--ink3);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.pool-header {
+  padding:7px 10px; border-bottom:1px solid var(--ink3);
+  font-size:9px; letter-spacing:.22em; color:var(--ink5);
+  font-weight:700; text-transform:uppercase; flex-shrink:0;
+}
+.pool-scroll { flex:1; overflow-y:auto; padding:6px; }
+.pool-inner  { display:flex; flex-direction:column; gap:5px; min-height:100%; }
+
+/* NOTE CARDS */
+.note-card {
+  padding:7px 9px; border-radius:2px;
+  border-left:3px solid; border-top:1px solid; border-right:1px solid; border-bottom:1px solid;
+  cursor:grab; touch-action:none; position:relative;
+  transition:box-shadow .1s;
+  -webkit-user-select:none; user-select:none;
+}
+.note-card:active { cursor:grabbing; }
+.note-card.dragging { opacity:.35; }
+.note-card.ghost {
+  position:fixed; pointer-events:none; z-index:9000;
+  box-shadow:0 10px 30px rgba(0,0,0,.75); opacity:.93;
+  width:186px; cursor:grabbing;
+}
+.note-card[data-angle="political"]    { background:rgba(139,26,26,.1);   border-left-color:var(--political); border-top-color:rgba(139,26,26,.22);  border-right-color:rgba(139,26,26,.14);  border-bottom-color:rgba(139,26,26,.14); }
+.note-card[data-angle="human_interest"]{ background:rgba(45,106,79,.1);  border-left-color:var(--human);     border-top-color:rgba(45,106,79,.22);   border-right-color:rgba(45,106,79,.14);  border-bottom-color:rgba(45,106,79,.14); }
+.note-card[data-angle="economic"]     { background:rgba(184,150,46,.1);  border-left-color:var(--economic);  border-top-color:rgba(184,150,46,.22); border-right-color:rgba(184,150,46,.14); border-bottom-color:rgba(184,150,46,.14); }
+.note-card[data-angle="general"]      { background:rgba(90,78,66,.12);   border-left-color:var(--general);   border-top-color:rgba(90,78,66,.18);   border-right-color:rgba(90,78,66,.12);  border-bottom-color:rgba(90,78,66,.12); }
+.nc-text {
+  font-family:'IM Fell English',serif; font-size:11px; line-height:1.4;
+  color:var(--paper2); margin-bottom:4px;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.nc-meta { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.nc-angle { font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
+.note-card[data-angle="political"]     .nc-angle { color:var(--political); }
+.note-card[data-angle="human_interest"] .nc-angle { color:var(--human); }
+.note-card[data-angle="economic"]      .nc-angle { color:var(--economic); }
+.note-card[data-angle="general"]       .nc-angle { color:var(--general); }
+.nc-qa { font-size:8px; color:var(--gold); border:1px solid rgba(184,150,46,.35); padding:1px 4px; }
+
+/* SKILLS PANEL */
+.skills-panel {
+  border-top:1px solid var(--ink3); padding:6px;
+  display:flex; flex-direction:column; gap:3px; flex-shrink:0;
+}
+.skills-panel:empty { display:none; }
+.skill-row {
+  font-size:8px; letter-spacing:.08em; color:var(--gold2);
+  border:1px solid var(--gold3); padding:2px 6px;
+  display:flex; justify-content:space-between; gap:4px;
+}
+.skill-row span { color:var(--ink5); }
+
+/* ARTICLE PANEL */
+.article-panel {
+  flex:1; background:var(--paper);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.newspaper-masthead {
+  flex-shrink:0; text-align:center;
+  padding:6px 14px 4px; border-bottom:1px solid var(--paper4);
+}
+.nm-thick { height:4px; background:var(--ink3); margin-bottom:2px; }
+.nm-gap   { height:2px; background:var(--paper); }
+.nm-thin  { height:1px; background:var(--ink4); }
+.nm-name  {
+  font-family:'Playfair Display',serif; font-size:16px; font-weight:900;
+  letter-spacing:.1em; color:var(--ink); text-transform:uppercase;
+  padding:3px 0 1px;
+}
+.nm-dateline { font-size:9px; letter-spacing:.08em; color:var(--ink4); margin-bottom:2px; }
+
+/* ARTICLE BLOCKS */
+.article-blocks {
+  flex:1; overflow-y:auto; padding:7px 8px;
+  display:flex; flex-direction:column; gap:5px;
+}
+.article-block {
+  flex-shrink:0; border:1px solid var(--paper4); background:var(--paper);
+  transition:border-color .12s, background .12s;
+}
+.article-block.lb  { border-left:3px solid var(--red); }
+.article-block.over { background:rgba(45,106,79,.06); border-color:var(--green) !important; }
+.block-hdr {
+  background:var(--paper2); border-bottom:1px solid var(--paper4);
+  padding:4px 9px; display:flex; align-items:center; justify-content:space-between;
+}
+.bname { font-size:9px; font-weight:700; letter-spacing:.18em; color:var(--ink3); text-transform:uppercase; }
+.breq  { font-size:8px; color:var(--ink5); letter-spacing:.05em; }
+.block-drop {
+  min-height:52px; padding:6px 9px; position:relative;
+  display:flex; align-items:flex-start;
+}
+.drop-hint {
+  font-size:10px; letter-spacing:.08em; color:var(--paper4);
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+
+/* Filled card inside block */
+.block-filled {
+  width:100%; padding:5px 7px;
+  border-left:3px solid; border-radius:1px;
+}
+.block-filled[data-angle="political"]     { background:rgba(139,26,26,.07); border-left-color:var(--political); }
+.block-filled[data-angle="human_interest"]{ background:rgba(45,106,79,.07);  border-left-color:var(--human); }
+.block-filled[data-angle="economic"]      { background:rgba(184,150,46,.07); border-left-color:var(--economic); }
+.block-filled[data-angle="general"]       { background:rgba(90,78,66,.08);   border-left-color:var(--general); }
+.block-filled-text { font-family:'IM Fell English',serif; font-size:11px; color:var(--ink3); line-height:1.45; }
+.block-remove { float:right; font-size:11px; color:var(--paper4); cursor:pointer; padding:0 2px; line-height:1; margin-left:4px; }
+.block-remove:hover { color:var(--red); }
+
+/* SUBMIT ROW */
+.submit-row {
+  flex-shrink:0; background:var(--paper2); border-top:1px solid var(--paper4);
+  padding:7px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.live-score { font-size:12px; font-weight:700; color:var(--gold); letter-spacing:.1em; }
